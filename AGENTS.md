@@ -70,7 +70,7 @@ data/           NOT committed (see rules below)
 
 ## Machine learning and data rules
 
-- **Split by person, session or environment, never randomly by window.** Windows from the same recording must never appear in both training and test sets. Say how each split was made.
+- **Split by person, session or environment, never randomly by window.** Windows from the same recording must never appear in both training and test sets. Say how each split was made. **Exception:** if a public dataset provides its own split and gives no grouping information, I may use that split, but it must be recorded in `docs/DATA_PROVENANCE.md` and `docs/EXPERIMENTS.md` as possibly leaking between train and test, and results must never be described as person- or environment-independent.
 - **Reproducibility:** fix and record random seeds, and record dataset version, window length, label rule and model parameters for every reported result.
 - **Report honestly.** Report sensitivity, false-positive rate, a confusion matrix and detection delay, not accuracy alone. Compare against the project targets (sensitivity of at least 90%, false-positive rate of at most 5%, inference time of 150 ms or less) and say plainly where they are not met.
 - **Label results by what they were measured on:** "simulator-verified", "public-dataset-verified" or "hardware-verified". Never describe simulator or public-dataset results as hardware results.
